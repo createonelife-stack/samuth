@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>សៀវភៅ Microsoft Word - ពៅ សាមុត</title>
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --deep-blue: #1b2e4b;
+    --accent-blue: #1a6fc4;
+    --sky: #2196f3;
+    --light-sky: #e3f2fd;
+    --teal: #00838f;
+    --gold: #f5a623;
+    --orange: #e65100;
+    --white: #ffffff;
+    --off-white: #f4f8ff;
+    --text-dark: #0d1b2a;
+    --text-mid: #2c3e5a;
+    --text-light: #5a7080;
+    --border: #c8dff5;
+    --success: #1b7a4e;
+    --success-bg: #e8f5ee;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --code-bg: #1e2d42;
+    --chapter-card: #162033;
+    --sidebar-w: 280px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Battambang', 'Khmer OS', serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    display: flex;
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  /* ─── SIDEBAR ─── */
+  #sidebar {
+    width: var(--sidebar-w);
+    background: var(--navy);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 20px rgba(0,0,0,.35);
+    transition: transform .3s ease;
+  }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-thumb { background: #2a4870; border-radius: 2px; }
+
+  .sidebar-logo {
+    padding: 28px 20px 18px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .sidebar-logo .word-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, #1a6fc4, #0d47a1);
+    border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 900; color: white;
+    font-family: Arial, sans-serif;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 14px rgba(26,111,196,.45);
+  }
+  .sidebar-logo h2 { color: var(--white); font-size: 13px; opacity: .75; font-family: 'Battambang'; }
+
+  .sidebar-nav { padding: 12px 0; flex: 1; }
+  .nav-chapter {
+    padding: 8px 18px 4px;
+    font-size: 10px;
+    color: rgba(255,255,255,.35);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-family: Arial, sans-serif;
+    margin-top: 8px;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 18px;
+    color: rgba(255,255,255,.68);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-family: 'Battambang';
+    transition: all .2s;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+  }
+  .nav-item:hover, .nav-item.active {
+    background: rgba(255,255,255,.07);
+    color: var(--white);
+    border-left-color: var(--sky);
+  }
+  .nav-item .nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+  .nav-num {
+    background: rgba(255,255,255,.1);
+    border-radius: 10px;
+    font-size: 10px;
+    padding: 1px 6px;
+    font-family: Arial, sans-serif;
+    margin-left: auto;
+    color: rgba(255,255,255,.5);
+  }
+
+  .sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    text-align: center;
+  }
+  .sidebar-footer p { color: rgba(255,255,255,.4); font-size: 11px; line-height: 1.7; font-family: 'Battambang'; }
+  .sidebar-footer strong { color: var(--sky); }
+
+  /* ─── MAIN CONTENT ─── */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* TOP BAR */
+  #topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .topbar-title { font-size: 14px; color: var(--text-light); font-family: 'Battambang'; }
+  .topbar-title span { color: var(--accent-blue); font-weight: 700; }
+  .progress-wrap { display: flex; align-items: center; gap: 12px; }
+  .progress-bar { width: 160px; height: 5px; background: var(--border); border-radius: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--sky), var(--teal)); border-radius: 10px; transition: width .4s ease; }
+  .progress-label { font-size: 12px; color: var(--text-light); font-family: Arial; }
+
+  /* ─── HERO ─── */
+  #hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1b3562 55%, #0d3b7a 100%);
+    padding: 80px 60px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(33,150,243,.25);
+    color: #90caf9;
+    border: 1px solid rgba(33,150,243,.4);
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    margin-bottom: 22px;
+    font-family: 'Battambang';
+  }
+  .hero-title {
+    font-family: 'Moul', 'Khmer OS Muol Light', serif;
+    font-size: 38px;
+    color: var(--white);
+    line-height: 1.45;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 20px rgba(0,0,0,.4);
+  }
+  .hero-title span { color: #64b5f6; }
+  .hero-sub { font-size: 15px; color: rgba(255,255,255,.7); max-width: 550px; margin-bottom: 32px; }
+  .hero-stats {
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 28px; font-weight: 700; color: var(--gold); font-family: Arial; }
+  .hero-stat .lbl { font-size: 12px; color: rgba(255,255,255,.55); font-family: 'Battambang'; }
+  .hero-word-ribbon {
+    position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+    opacity: .12; font-size: 200px; font-weight: 900; color: white;
+    font-family: Arial; line-height: 1; user-select: none;
+  }
+
+  /* ─── CONTENT AREA ─── */
+  #content-area {
+    padding: 0 60px 60px;
+    max-width: 960px;
+  }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp .35s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 48px 0 28px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 36px;
+  }
+  .section-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--teal));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(26,111,196,.3);
+  }
+  .section-meta small { color: var(--text-light); font-size: 12px; font-family: Arial; }
+  .section-meta h1 { font-family: 'Moul'; font-size: 22px; color: var(--deep-blue); line-height: 1.5; margin-top: 4px; }
+
+  /* LESSON CARD */
+  .lesson-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,30,80,.06);
+    transition: box-shadow .2s;
+  }
+  .lesson-card:hover { box-shadow: 0 6px 24px rgba(0,30,80,.1); }
+  .lesson-card h2 {
+    font-family: 'Moul';
+    font-size: 17px;
+    color: var(--deep-blue);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .lesson-card h2 .badge {
+    background: var(--light-sky);
+    color: var(--accent-blue);
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-family: Arial;
+    font-weight: 600;
+  }
+  .lesson-card p { font-size: 15px; color: var(--text-mid); margin-bottom: 12px; }
+
+  /* STEP BOXES */
+  .steps { list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    display: flex; gap: 14px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .steps li::before {
+    content: counter(step);
+    min-width: 30px; height: 30px;
+    background: var(--accent-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; font-family: Arial;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .steps li p { font-size: 14.5px; color: var(--text-mid); }
+
+  /* TIP / INFO / WARNING BOXES */
+  .box {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    display: flex; gap: 14px;
+    align-items: flex-start;
+    font-size: 14.5px;
+  }
+  .box-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .box-body { flex: 1; }
+  .box-body strong { display: block; margin-bottom: 4px; font-size: 13.5px; }
+  .box.info { background: var(--light-sky); border-left: 4px solid var(--sky); color: #0d3060; }
+  .box.tip { background: var(--success-bg); border-left: 4px solid var(--teal); color: #0b3d25; }
+  .box.warn { background: var(--warn-bg); border-left: 4px solid var(--gold); color: #5a3200; }
+  .box.shortcut { background: #f0f0ff; border-left: 4px solid #7c3aed; color: #2d0060; }
+
+  /* SHORTCUT TABLE */
+  .shortcut-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  .shortcut-table th {
+    background: var(--deep-blue); color: white;
+    padding: 10px 14px; text-align: left; font-family: 'Battambang'; font-weight: 400;
+  }
+  .shortcut-table th:first-child { border-radius: 8px 0 0 0; }
+  .shortcut-table th:last-child { border-radius: 0 8px 0 0; }
+  .shortcut-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text-mid); }
+  .shortcut-table tr:hover td { background: var(--off-white); }
+  .kbd {
+    display: inline-block;
+    background: #e8ecf0;
+    border: 1px solid #c4cbd6;
+    border-bottom: 3px solid #b0b9c6;
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--text-dark);
+    white-space: nowrap;
+  }
+
+  /* EXERCISE BOX */
+  .exercise {
+    background: linear-gradient(135deg, #f0f7ff, #e8f4ff);
+    border: 2px solid #90caf9;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 24px 0;
+  }
+  .exercise-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .exercise-header .ex-icon {
+    width: 40px; height: 40px;
+    background: var(--accent-blue);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white;
+  }
+  .exercise-header h3 { font-family: 'Moul'; font-size: 15px; color: var(--deep-blue); }
+  .exercise ol { padding-left: 20px; }
+  .exercise ol li { margin-bottom: 8px; font-size: 14.5px; color: var(--text-mid); }
+
+  /* ANSWER TOGGLE */
+  .answer-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Battambang';
+    font-size: 14px;
+    margin-top: 14px;
+    transition: background .2s;
+  }
+  .answer-btn:hover { background: #1557a0; }
+  .answer-content {
+    display: none;
+    margin-top: 16px;
+    background: white;
+    border-radius: 10px;
+    padding: 18px 22px;
+    border: 1px solid #90caf9;
+  }
+  .answer-content.show { display: block; animation: fadeUp .25s ease; }
+  .answer-content ol li { margin-bottom: 8px; font-size: 14px; color: var(--text-mid); }
+
+  /* WORD INTERFACE DIAGRAM */
+  .word-ui {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 20px 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  }
+  .word-titlebar {
+    background: #2b579a;
+    padding: 8px 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .word-titlebar span { color: white; font-size: 13px; font-family: 'Battambang'; }
+  .word-titlebar .win-btns { margin-left: auto; display: flex; gap: 6px; }
+  .word-titlebar .win-btns span {
+    width: 12px; height: 12px; border-radius: 50%;
+    display: inline-block;
+  }
+  .win-close { background: #ff5f57; }
+  .win-min { background: #ffbd2e; }
+  .win-max { background: #28c940; }
+  .word-ribbon {
+    background: #f3f3f3;
+    border-bottom: 1px solid #d0d0d0;
+    padding: 4px 10px;
+    display: flex; gap: 20px;
+  }
+  .word-ribbon .tab {
+    padding: 4px 12px;
+    font-size: 12px;
+    color: #444;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    font-family: Arial;
+  }
+  .word-ribbon .tab.active-tab { border-bottom-color: #2b579a; color: #2b579a; font-weight: 600; }
+  .word-ribbon-tools {
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 8px 14px;
+    display: flex; gap: 20px; align-items: center;
+  }
+  .tool-group { display: flex; flex-direction: column; align-items: center; border-right: 1px solid #e0e0e0; padding-right: 16px; }
+  .tool-group:last-child { border-right: none; }
+  .tool-icons { display: flex; gap: 4px; margin-bottom: 3px; }
+  .tool-icon {
+    width: 28px; height: 28px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; cursor: pointer;
+  }
+  .tool-icon:hover { background: #e3f2fd; border-color: #90caf9; }
+  .tool-label { font-size: 9px; color: #888; font-family: Arial; text-align: center; }
+  .word-doc-area {
+    background: #7d8a9c;
+    padding: 20px;
+    min-height: 140px;
+    display: flex; justify-content: center;
+  }
+  .word-page {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    min-height: 100px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .word-page p { font-size: 13px; color: #222; font-family: 'Battambang'; line-height: 2; }
+  .word-page .cursor { display: inline-block; width: 1px; height: 14px; background: #333; animation: blink 1s infinite; vertical-align: text-bottom; }
+  @keyframes blink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+
+  /* IMAGE PLACEHOLDER */
+  .img-demo {
+    background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+    border: 2px dashed #90caf9;
+    border-radius: 10px;
+    padding: 28px;
+    text-align: center;
+    margin: 16px 0;
+    color: #5c7a9a;
+    font-size: 13.5px;
+  }
+  .img-demo .demo-icon { font-size: 40px; margin-bottom: 10px; }
+
+  /* CHAPTER GRID (home) */
+  .chapter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 30px 0; }
+  .ch-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex; gap: 16px;
+    align-items: flex-start;
+  }
+  .ch-card:hover { border-color: var(--sky); box-shadow: 0 6px 20px rgba(33,150,243,.15); transform: translateY(-2px); }
+  .ch-card .ch-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .ch-card .ch-body h3 { font-size: 15px; font-family: 'Moul'; color: var(--deep-blue); margin-bottom: 5px; line-height: 1.5; }
+  .ch-card .ch-body p { font-size: 12.5px; color: var(--text-light); line-height: 1.6; }
+  .ch-card .ch-body .ch-meta { margin-top: 8px; font-size: 11.5px; color: var(--sky); font-family: Arial; }
+
+  /* OVERVIEW TABLE */
+  .overview-tbl { width: 100%; border-collapse: collapse; }
+  .overview-tbl th { background: var(--deep-blue); color: white; padding: 11px 16px; text-align: left; font-family: 'Battambang'; font-weight: 400; font-size: 14px; }
+  .overview-tbl td { padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text-mid); }
+  .overview-tbl tr:nth-child(even) td { background: var(--off-white); }
+
+  /* RIBBON DEMO */
+  .ribbon-demo {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .ribbon-demo-tabs {
+    background: #2b579a;
+    display: flex; padding: 0 10px;
+  }
+  .ribbon-demo-tabs .rtab {
+    padding: 8px 16px;
+    color: rgba(255,255,255,.7);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Battambang';
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+  }
+  .ribbon-demo-tabs .rtab:hover, .ribbon-demo-tabs .rtab.on { color: white; border-bottom-color: #ffcc00; }
+  .ribbon-groups { padding: 10px 14px; display: flex; gap: 16px; background: #f9f9f9; flex-wrap: wrap; }
+  .rgroup { border-right: 1px solid #e0e0e0; padding-right: 14px; }
+  .rgroup:last-child { border-right: none; }
+  .rgroup-title { font-size: 10px; color: #999; text-align: center; margin-top: 5px; font-family: Arial; }
+  .rgroup-btns { display: flex; gap: 4px; }
+  .rbtn {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 40px;
+    transition: background .15s;
+  }
+  .rbtn:hover { background: #e3f2fd; border-color: #90caf9; }
+  .rbtn .rbtn-icon { font-size: 18px; line-height: 1.3; }
+  .rbtn .rbtn-lbl { font-size: 9px; color: #666; font-family: Arial; margin-top: 2px; }
+
+  /* TABS inside section */
+  .tab-bar {
+    display: flex; gap: 4px; margin-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 9px 18px;
+    background: transparent;
+    border: none; border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    font-family: 'Battambang'; font-size: 13.5px;
+    color: var(--text-light);
+    transition: all .2s;
+  }
+  .tab-btn.on { border-bottom-color: var(--accent-blue); color: var(--accent-blue); font-weight: 700; }
+  .tab-pane { display: none; }
+  .tab-pane.on { display: block; animation: fadeUp .25s ease; }
+
+  /* QUIZ */
+  .quiz-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin: 24px 0;
+  }
+  .quiz-box h3 { font-family: 'Moul'; font-size: 16px; color: var(--deep-blue); margin-bottom: 18px; }
+  .quiz-q { margin-bottom: 24px; }
+  .quiz-q .q-text { font-size: 15px; color: var(--text-dark); margin-bottom: 12px; font-weight: 700; }
+  .quiz-q .opts label {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all .2s;
+    font-size: 14px;
+  }
+  .quiz-q .opts label:hover { border-color: var(--sky); background: var(--light-sky); }
+  .quiz-q .opts input[type=radio] { accent-color: var(--accent-blue); }
+  .quiz-q .opts label.correct { border-color: var(--teal); background: var(--success-bg); }
+  .quiz-q .opts label.wrong { border-color: #e53935; background: #ffebee; }
+  .quiz-submit {
+    background: var(--accent-blue); color: white; border: none;
+    padding: 10px 28px; border-radius: 8px; cursor: pointer;
+    font-family: 'Battambang'; font-size: 14px;
+    transition: background .2s;
+  }
+  .quiz-submit:hover { background: #1557a0; }
+  .quiz-result { margin-top: 16px; padding: 14px 18px; border-radius: 8px; font-size: 14.5px; display: none; }
+  .quiz-result.show { display: block; }
+  .quiz-result.pass { background: var(--success-bg); color: var(--success); border: 1px solid #81c784; }
+  .quiz-result.fail { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+
+  /* FOOTER */
+  #footer {
+    background: var(--navy);
+    padding: 36px 60px;
+    text-align: center;
+    border-top: 3px solid var(--accent-blue);
+  }
+  .footer-logo { font-family: 'Moul'; font-size: 15px; color: white; margin-bottom: 8px; }
+  .footer-teacher { color: var(--gold); font-size: 20px; font-family: 'Moul'; margin: 6px 0; }
+  .footer-role { color: rgba(255,255,255,.55); font-size: 13px; }
+  .footer-divider { width: 60px; height: 2px; background: var(--accent-blue); margin: 14px auto; border-radius: 2px; }
+  .footer-copy { color: rgba(255,255,255,.35); font-size: 12px; font-family: Arial; }
+
+  /* MOBILE TOGGLE */
+  #menu-toggle {
+    display: none;
+    position: fixed; top: 12px; left: 12px; z-index: 200;
+    width: 40px; height: 40px;
+    background: var(--accent-blue);
+    border: none; border-radius: 8px; cursor: pointer;
+    color: white; font-size: 20px;
+    align-items: center; justify-content: center;
+  }
+
+  @media (max-width: 900px) {
+    :root { --sidebar-w: 0px; }
+    #sidebar { transform: translateX(-280px); width: 280px; }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    #menu-toggle { display: flex; }
+    #hero { padding: 60px 24px 50px; }
+    .hero-word-ribbon { display: none; }
+    .chapter-grid { grid-template-columns: 1fr; }
+    #content-area { padding: 0 24px 60px; }
+    #topbar { padding: 12px 20px; }
+    #footer { padding: 28px 24px; }
+    .ribbon-groups { overflow-x: auto; }
+  }
+
+  h3.sub { font-family: 'Moul'; font-size: 15px; color: var(--deep-blue); margin: 22px 0 12px; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+  .tag {
+    display: inline-block; background: var(--light-sky); color: var(--accent-blue);
+    font-size: 11px; padding: 2px 10px; border-radius: 12px; font-family: Arial;
+    margin-right: 6px; margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+<button id="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="word-icon">W</div>
+    <h2>Microsoft Word<br>E-Book ភាសាខ្មែរ</h2>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-chapter">ទំព័រដើម</div>
+    <a class="nav-item active" onclick="showSection('home')">
+      <span class="nav-icon">🏠</span> ទំព័រដើម
+    </a>
+
+    <div class="nav-chapter">ជំពូក ១ – ការចាប់ផ្តើម</div>
+    <a class="nav-item" onclick="showSection('ch1')">
+      <span class="nav-icon">📖</span> Word គឺជាអ្វី?
+      <span class="nav-num">1</span>
+    </a>
+    <a class="nav-item" onclick="showSection('ch2')">
+      <span class="nav-icon">🖥️</span> ចំណុចប្រទាក់ Word
+      <span class="nav-num">2</span>
+    </a>
+
+    <div class="nav-chapter">ជំពូក ២ – ការធ្វើទ្រង់ទ្រាយ</div>
+    <a class="nav-item" onclick="showSection('ch3')">
+      <span class="nav-icon">🔤</span> ការធ្វើទ្រង់ទ្រាយអក្សរ
+      <span class="nav-num">3</span>
+    </a>
+    <a class="nav-item" onclick="showSection('ch4')">
+      <span class="nav-icon">📐</span> ការធ្វើទ្រង់ទ្រាយកថាខណ្ឌ
+      <span class="nav-num">4</span>
+    </a>
+
+    <div class="nav-chapter">ជំពូក ៣ – តារាង & រូបភាព</div>
+    <a class="nav-item" onclick="showSection('ch5')">
+      <span class="nav-icon">📊</span> តារាង (Table)
+      <span class="nav-num">5</span>
+    </a>
+    <a class="nav-item" onclick="showSection('ch6')">
+      <span class="nav-icon">🖼️</span> រូបភាព & Shape
+      <span class="nav-num">6</span>
+    </a>
+
+    <div class="nav-chapter">ជំពូក ៤ – ឯកសារ</div>
+    <a class="nav-item" onclick="showSection('ch7')">
+      <span class="nav-icon">⌨️</span> Shortcut Keys
+      <span class="nav-num">7</span>
+    </a>
+    <a class="nav-item" onclick="showSection('ch8')">
+      <span class="nav-icon">📝</span> លំហាត់ & Quiz
+      <span class="nav-num">8</span>
+    </a>
+  </div>
+  <div class="sidebar-footer">
+    <p>បង្រៀនដោយ<br><strong>សាស្ត្រាចារ្យ ពៅ សាមុត</strong><br>អ្នកបច្ចេកទេស IT</p>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div class="topbar-title">📘 <span>Microsoft Word</span> — E-Book ភាសាខ្មែរ</div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:10%"></div></div>
+      <span class="progress-label" id="progress-label">10%</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-word-ribbon">W</div>
+    <div class="hero-badge">📘 E-Book ភាសាខ្មែរ · ២០២៤</div>
+    <div class="hero-title">រៀន <span>Microsoft Word</span><br>ពីដំបូងដល់ប្រសិទ្ធភាព</div>
+    <div class="hero-sub">សៀវភៅអេឡិចត្រូនិច ពេញលេញ ដែលរចនាសម្ព័ន្ធបានល្អ ជាមួយការពន្យល់លម្អិត ឧទាហរណ៍ជាក់ស្ដែង និងលំហាត់ជាច្រើន ស្រ្ដាំតាមកម្រិតអ្នករៀន</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">8</div><div class="lbl">ជំពូក</div></div>
+      <div class="hero-stat"><div class="num">40+</div><div class="lbl">មេរៀន</div></div>
+      <div class="hero-stat"><div class="num">30+</div><div class="lbl">លំហាត់</div></div>
+      <div class="hero-stat"><div class="num">50+</div><div class="lbl">Shortcut</div></div>
+    </div>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div id="content-area">
+
+    <!-- ════════════════ HOME ════════════════ -->
+    <div id="sec-home" class="section active">
+      <div class="section-header">
+        <div class="section-icon">🏠</div>
+        <div class="section-meta">
+          <small>ទំព័រដើម</small>
+          <h1>ទិដ្ឋភាពទូទៅ</h1>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>📚 អំពីសៀវភៅនេះ</h2>
+        <p>សៀវភៅ E-Book នេះ ត្រូវបានរៀបចំឡើង ដើម្បីបង្រៀន <strong>Microsoft Word</strong> ជាភាសាខ្មែរ ពេញលេញ ចាប់ពីដំបូងសម្រាប់អ្នកដែលមិនទាន់ស្គាល់ Word រហូតដល់ស្ទាត់ជំនាញ ដើម្បីប្រើប្រាស់ក្នុងការងារ និងការសិក្សា។</p>
+        <div class="box info">
+          <span class="box-icon">ℹ️</span>
+          <div class="box-body">
+            <strong>សម្រាប់អ្នករៀន</strong>
+            សៀវភៅនេះ ចាប់ផ្ដើមមុននឹងប្រើ Word ហើយបង្ហាញជំហានម្ដងៗ ក្នុងបែបជាក់ស្ដែង ។ ចំណេះដឹងកុំព្យូទ័រជាការចាំបាច់ ប៉ុន្តែ មិនចំបាច់ធ្លាប់ប្រើ Word ទេ ។
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub">📋 មាតិកាសៀវភៅ</h3>
+      <div class="chapter-grid">
+        <div class="ch-card" onclick="showSection('ch1')">
+          <div class="ch-icon" style="background:#e3f2fd">📖</div>
+          <div class="ch-body">
+            <h3>ជំពូកទី ១</h3>
+            <p>Word គឺជាអ្វី? ប្រវត្តិ និងការប្រើប្រាស់ Microsoft Word ក្នុងជីវិតប្រចាំថ្ងៃ</p>
+            <div class="ch-meta">▶ ២ មេរៀន</div>
+          </div>
+        </div>
+        <div class="ch-card" onclick="showSection('ch2')">
+          <div class="ch-icon" style="background:#f3e5f5">🖥️</div>
+          <div class="ch-body">
+            <h3>ជំពូកទី ២</h3>
+            <p>ទំនាក់ទំនងជាមួយ Word: Ribbon, Quick Access Toolbar, Ruler, Status Bar</p>
+            <div class="ch-meta">▶ ៣ មេរៀន</div>
+          </div>
+        </div>
+        <div class="ch-card" onclick="showSection('ch3')">
+          <div class="ch-icon" style="background:#e8f5e9">🔤</div>
+          <div class="ch-body">
+            <h3>ជំពូកទី ៣</h3>
+            <p>ការធ្វើទ្រង់ទ្រាយអក្សរ: Font, Size, Bold, Italic, Color, Highlight</p>
+            <div class="ch-meta">▶ ៥ មេរៀន</div>
+          </div>
+        </div>
+        <div class="ch-card" onclick="showSection('ch4')">
+          <div class="ch-icon" style="background:#fff8e1">📐</div>
+          <div class="ch-body">
+            <h3>ជំពូកទី ៤</h3>
+            <p>ការធ្វើទ្រង់ទ្រាយកថាខណ្ឌ: Alignment, Spacing, Indent, Bullet, Numbering</p>
+            <div class="ch-meta">▶ ៦ មេរៀន</div>
+          </div>
+        </div>
+        <div class="ch-card" onclick="showSection('ch5')">
+          <div class="ch-icon" style="background:#fce4ec">📊</div>
+          <div class="ch-body">
+            <h3>ជំពូកទី ៥</h3>
+            <p>តារាង (Table): ការបង្កើត, ការរៀបចំ, ការសរសេរ, ការប្ដូរ Cell</p>
+            <div class="ch-meta">▶ ៤ មេរៀន</div>
+          </div>
+        </div>
+        <div class="ch-card" onclick="showSection('ch6')">
+          <div class="ch-icon" style="background:#e8eaf6">🖼️</div>
+          <div class="ch-body">
+            <h3>ជំពូកទី ៦</h3>
+            <p>រូបភាព & Shape: Insert Image, WordArt, SmartArt, Drawing</p>
+            <div class="ch-meta">▶ ៥ មេរៀន</div>
+          </div>
+        </div>
+        <div class="ch-card" onclick="showSection('ch7')">
+          <div class="ch-icon" style="background:#e0f7fa">⌨️</div>
+          <div class="ch-body">
+            <h3>ជំពូកទី ៧</h3>
+            <p>Keyboard Shortcut ត្រូវស្គាល់ ដើម្បីធ្វើការបានលឿន និងប្រកបដោយប្រសិទ្ធភាព</p>
+            <div class="ch-meta">▶ ៥០+ Shortcuts</div>
+          </div>
+        </div>
+        <div class="ch-card" onclick="showSection('ch8')">
+          <div class="ch-icon" style="background:#f9fbe7">📝</div>
+          <div class="ch-body">
+            <h3>ជំពូកទី ៨</h3>
+            <p>លំហាត់ + Quiz: សាកល្បងចំណេះដឹងដែលបានរៀន</p>
+            <div class="ch-meta">▶ ១៥ លំហាត់ · ១ Quiz</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🎯 ចំណុចសំខាន់ក្រោយបញ្ចប់</h2>
+        <table class="overview-tbl">
+          <tr><th>ជំនាញ</th><th>ចំណុចលទ្ធផល</th></tr>
+          <tr><td>ការបង្កើតឯកសារ</td><td>បង្កើត, បើក, រក្សាទុក, បិទ ឯកសារ Word</td></tr>
+          <tr><td>ការសរសេរ</td><td>វាយបញ្ចូល, កែ, ជ្រើសរើស, ចម្លង ឬ ច្រឹប អក្សរ</td></tr>
+          <tr><td>ទ្រង់ទ្រាយ</td><td>ធ្វើទ្រង់ទ្រាយ Font, Paragraph, Style</td></tr>
+          <tr><td>ការបញ្ចូល</td><td>Insert Table, Image, Header/Footer, Page Number</td></tr>
+          <tr><td>ការបោះពុម្ព</td><td>Print Preview, ប្ដូរ Page Setup, Print</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ════════════════ CH1 ════════════════ -->
+    <div id="sec-ch1" class="section">
+      <div class="section-header">
+        <div class="section-icon">📖</div>
+        <div class="section-meta">
+          <small>ជំពូក ១</small>
+          <h1>Microsoft Word គឺជាអ្វី?</h1>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>📌 ប្រវត្តិ Microsoft Word <span class="badge">មូលដ្ឋាន</span></h2>
+        <p><strong>Microsoft Word</strong> គឺជាកម្មវិធីដំណើរការអត្ថបទ (Word Processor) ដ៏ពេញនិយម បំផុតលើពិភពលោក ត្រូវបានបង្កើតឡើងដោយ <strong>Microsoft Corporation</strong> ។ ដំបូង Word ត្រូវបានចេញផ្សាយក្នុងឆ្នាំ <strong>១៩៨៣</strong> ហើយបន្ទាប់មក ត្រូវបានអភិវឌ្ឍរហូតមកដល់ Microsoft 365 ក្នុងបច្ចុប្បន្ន ។</p>
+        <div class="box info">
+          <span class="box-icon">💡</span>
+          <div class="box-body">
+            <strong>Word ត្រូវបានប្រើប្រាស់ក្នុង:</strong>
+            ការរៀបចំរបាយការណ៍, លិខិត, ប្រកាស, បំណើរ, CV/Resume, ការធ្វើការ, ការគ្រប់គ្រង ។
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🔹 ប្រភេទឯកសារ Word</h2>
+        <table class="overview-tbl">
+          <tr><th>ប្រភេទឯកសារ</th><th>ផ្នែកបន្ថែម</th><th>ការពន្យល់</th></tr>
+          <tr><td>Word Document</td><td><span class="kbd">.docx</span></td><td>ឯកសារ Word ធម្មតា (ពី Word 2007+)</td></tr>
+          <tr><td>Word 97-2003</td><td><span class="kbd">.doc</span></td><td>ឯកសារ Word ចាស់</td></tr>
+          <tr><td>PDF</td><td><span class="kbd">.pdf</span></td><td>ឯកសារ PDF (Save as PDF)</td></tr>
+          <tr><td>Template</td><td><span class="kbd">.dotx</span></td><td>ទំព័រគំរូ Word</td></tr>
+          <tr><td>Plain Text</td><td><span class="kbd">.txt</span></td><td>ឯកសារអក្សរធម្មតា</td></tr>
+        </table>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🚀 ការចាប់ផ្តើម Word</h2>
+        <ul class="steps">
+          <li><p>ចុចប៊ូតុង <strong>Start</strong> នៅក្នុង Windows</p></li>
+          <li><p>វាយ <span class="kbd">Word</span> ក្នុងប្រអប់ស្វែងរក</p></li>
+          <li><p>ចុចលើ <strong>Microsoft Word</strong> ដែលបង្ហាញឡើង</p></li>
+          <li><p>ជ្រើស <strong>Blank document</strong> ដើម្បីបង្កើតឯកសារថ្មី</p></li>
+        </ul>
+        <div class="box tip">
+          <span class="box-icon">✅</span>
+          <div class="box-body">
+            <strong>Shortcut រហ័ស:</strong>
+            ចុច <span class="kbd">Win</span> + <span class="kbd">R</span> បន្ទាប់មកវាយ <span class="kbd">winword</span> ហើយចុច Enter ។
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header">
+          <div class="ex-icon">✏️</div>
+          <h3>លំហាត់ទី ១ – ការបើក Word</h3>
+        </div>
+        <ol>
+          <li>បើកកម្មវិធី Microsoft Word</li>
+          <li>ជ្រើស "Blank document"</li>
+          <li>វាយ ឈ្មោះ, អាសយដ្ឋាន, លេខទូរស័ព្ទ របស់អ្នក</li>
+          <li>រក្សាទុកឯកសារក្នុងឈ្មោះ "មេរៀនទី១.docx"</li>
+          <li>បិទ ហើយបើក Word ម្ដងទៀត ហើយបើកឯកសារដែលបានរក្សាទុក</li>
+        </ol>
+        <button class="answer-btn" onclick="toggleAnswer(this)">👁 មើលចម្លើយ</button>
+        <div class="answer-content">
+          <ol>
+            <li>ចុច Start → Microsoft Word → Blank document</li>
+            <li>វាយ ឈ្មោះ អាសយដ្ឋាន និងលេខទូរស័ព្ទ</li>
+            <li>ចុច <span class="kbd">Ctrl</span> + <span class="kbd">S</span> → ជ្រើស Desktop → វាយ "មេរៀនទី១" → Save</li>
+            <li>ចុច <span class="kbd">Ctrl</span> + <span class="kbd">W</span> ដើម្បីបិទ</li>
+            <li>ចុច <span class="kbd">Ctrl</span> + <span class="kbd">O</span> → Browse → ជ្រើស "មេរៀនទី១.docx"</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════ CH2 ════════════════ -->
+    <div id="sec-ch2" class="section">
+      <div class="section-header">
+        <div class="section-icon">🖥️</div>
+        <div class="section-meta">
+          <small>ជំពូក ២</small>
+          <h1>ចំណុចប្រទាក់ Microsoft Word</h1>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🖥️ ទំនាក់ទំនង (Interface) Word</h2>
+        <p>នៅពេលបើក Word លើកទីដំបូង អ្នករៀននឹងឃើញ ចំណុចប្រទាក់ ដែលមាន ស្ថានភាព, ឧបករណ៍, ផ្ទាំង ជាច្រើន ។ ខាងក្រោមគឺជា ដ្យាក្រាម Word ។</p>
+        <div class="word-ui">
+          <div class="word-titlebar">
+            <span>📄 ឯកសារ១ – Microsoft Word</span>
+            <div class="win-btns">
+              <span class="win-min"></span>
+              <span class="win-max"></span>
+              <span class="win-close"></span>
+            </div>
+          </div>
+          <div class="word-ribbon">
+            <div class="tab active-tab">File</div>
+            <div class="tab">Home</div>
+            <div class="tab">Insert</div>
+            <div class="tab">Design</div>
+            <div class="tab">Layout</div>
+            <div class="tab">References</div>
+            <div class="tab">View</div>
+          </div>
+          <div class="word-ribbon-tools">
+            <div class="tool-group">
+              <div class="tool-icons">
+                <div class="tool-icon">📋</div>
+                <div class="tool-icon">✂️</div>
+                <div class="tool-icon">📄</div>
+              </div>
+              <div class="tool-label">Clipboard</div>
+            </div>
+            <div class="tool-group">
+              <div class="tool-icons">
+                <div class="tool-icon" style="font-weight:900;font-family:Arial">B</div>
+                <div class="tool-icon" style="font-style:italic;font-family:Arial">I</div>
+                <div class="tool-icon" style="text-decoration:underline;font-family:Arial">U</div>
+                <div class="tool-icon">A</div>
+              </div>
+              <div class="tool-label">Font</div>
+            </div>
+            <div class="tool-group">
+              <div class="tool-icons">
+                <div class="tool-icon">≡</div>
+                <div class="tool-icon">⋮</div>
+                <div class="tool-icon">☰</div>
+              </div>
+              <div class="tool-label">Paragraph</div>
+            </div>
+            <div class="tool-group">
+              <div class="tool-icons">
+                <div class="tool-icon">🔤</div>
+                <div class="tool-icon">🔲</div>
+              </div>
+              <div class="tool-label">Styles</div>
+            </div>
+          </div>
+          <div class="word-doc-area">
+            <div class="word-page">
+              <p>សសួស្ដី! ជំរាបសួរ ប្អូន ។ ខ្ញុំឈ្មោះ ពៅ សាមុត ។<span class="cursor"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>📋 ផ្នែកសំខាន់ៗ ក្នុង Word</h2>
+        <table class="overview-tbl">
+          <tr><th>ផ្នែក</th><th>ភាសារខ្មែរ</th><th>ការពន្យល់</th></tr>
+          <tr><td>Title Bar</td><td>របារចំណងជើង</td><td>បង្ហាញឈ្មោះឯកសារ និង Microsoft Word</td></tr>
+          <tr><td>Ribbon</td><td>របារឧបករណ៍ប្រើប្រាស់</td><td>ផ្ទុកផ្ទាំង (Tab) ប្ដូរ ក្រុមឧបករណ៍</td></tr>
+          <tr><td>Tab</td><td>ផ្ទាំង</td><td>Home, Insert, Design, Layout...</td></tr>
+          <tr><td>Quick Access Toolbar</td><td>របារចូលដំណើរការរហ័ស</td><td>Save, Undo, Redo...</td></tr>
+          <tr><td>Document Area</td><td>តំបន់ឯកសារ</td><td>ទំព័រសម្រាប់សរសេរ</td></tr>
+          <tr><td>Ruler</td><td>ខ្នាត</td><td>ដើម្បីដាក់ Tab, Indent</td></tr>
+          <tr><td>Status Bar</td><td>របារស្ថានភាព</td><td>ចំនួនទំព័រ, ពាក្យ, ភាសា</td></tr>
+          <tr><td>Scroll Bar</td><td>របាររំកិល</td><td>ស្ក្រូល ឡើង ចុះ / ឆ្វេង ស្ដាំ</td></tr>
+        </table>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🎛️ Ribbon – ផ្ទាំងឧបករណ៍</h2>
+        <p>Ribbon គឺផ្ទំ Tab ដ៏ ខ្នាតធំ ដែលផ្ទុក ឧបករណ៍ ជាក្រុមៗ ។ ក្រុម (Group) ជួយ ដល់ Group ឧបករណ៍ ដែលទាក់ទងគ្នា ។</p>
+        <div class="ribbon-demo">
+          <div class="ribbon-demo-tabs">
+            <div class="rtab on" onclick="switchRTab(this, 'home')">Home</div>
+            <div class="rtab" onclick="switchRTab(this, 'insert')">Insert</div>
+            <div class="rtab" onclick="switchRTab(this, 'layout')">Layout</div>
+          </div>
+          <div id="rtab-home" class="ribbon-groups">
+            <div class="rgroup">
+              <div class="rgroup-btns">
+                <div class="rbtn"><div class="rbtn-icon">📋</div><div class="rbtn-lbl">Paste</div></div>
+                <div class="rbtn"><div class="rbtn-icon">✂️</div><div class="rbtn-lbl">Cut</div></div>
+                <div class="rbtn"><div class="rbtn-icon">📄</div><div class="rbtn-lbl">Copy</div></div>
+              </div>
+              <div class="rgroup-title">Clipboard</div>
+            </div>
+            <div class="rgroup">
+              <div class="rgroup-btns">
+                <div class="rbtn"><div class="rbtn-icon" style="font-weight:900;font-family:Arial">B</div><div class="rbtn-lbl">Bold</div></div>
+                <div class="rbtn"><div class="rbtn-icon" style="font-style:italic;font-family:Arial">I</div><div class="rbtn-lbl">Italic</div></div>
+                <div class="rbtn"><div class="rbtn-icon" style="text-decoration:underline;font-family:Arial">U</div><div class="rbtn-lbl">Underline</div></div>
+                <div class="rbtn"><div class="rbtn-icon">🔤</div><div class="rbtn-lbl">Font</div></div>
+              </div>
+              <div class="rgroup-title">Font</div>
+            </div>
+            <div class="rgroup">
+              <div class="rgroup-btns">
+                <div class="rbtn"><div class="rbtn-icon">⬅</div><div class="rbtn-lbl">Left</div></div>
+                <div class="rbtn"><div class="rbtn-icon">⬜</div><div class="rbtn-lbl">Center</div></div>
+                <div class="rbtn"><div class="rbtn-icon">➡</div><div class="rbtn-lbl">Right</div></div>
+                <div class="rbtn"><div class="rbtn-icon">☰</div><div class="rbtn-lbl">Justify</div></div>
+              </div>
+              <div class="rgroup-title">Paragraph</div>
+            </div>
+          </div>
+          <div id="rtab-insert" class="ribbon-groups" style="display:none">
+            <div class="rgroup">
+              <div class="rgroup-btns">
+                <div class="rbtn"><div class="rbtn-icon">📄</div><div class="rbtn-lbl">Pages</div></div>
+                <div class="rbtn"><div class="rbtn-icon">🔖</div><div class="rbtn-lbl">Cover</div></div>
+              </div>
+              <div class="rgroup-title">Pages</div>
+            </div>
+            <div class="rgroup">
+              <div class="rgroup-btns">
+                <div class="rbtn"><div class="rbtn-icon">📊</div><div class="rbtn-lbl">Table</div></div>
+              </div>
+              <div class="rgroup-title">Tables</div>
+            </div>
+            <div class="rgroup">
+              <div class="rgroup-btns">
+                <div class="rbtn"><div class="rbtn-icon">🖼️</div><div class="rbtn-lbl">Pictures</div></div>
+                <div class="rbtn"><div class="rbtn-icon">🔷</div><div class="rbtn-lbl">Shapes</div></div>
+                <div class="rbtn"><div class="rbtn-icon">🎨</div><div class="rbtn-lbl">SmartArt</div></div>
+              </div>
+              <div class="rgroup-title">Illustrations</div>
+            </div>
+            <div class="rgroup">
+              <div class="rgroup-btns">
+                <div class="rbtn"><div class="rbtn-icon">🔗</div><div class="rbtn-lbl">Links</div></div>
+                <div class="rbtn"><div class="rbtn-icon">💬</div><div class="rbtn-lbl">Comments</div></div>
+              </div>
+              <div class="rgroup-title">Links</div>
+            </div>
+          </div>
+          <div id="rtab-layout" class="ribbon-groups" style="display:none">
+            <div class="rgroup">
+              <div class="rgroup-btns">
+                <div class="rbtn"><div class="rbtn-icon">📏</div><div class="rbtn-lbl">Margins</div></div>
+                <div class="rbtn"><div class="rbtn-icon">🔄</div><div class="rbtn-lbl">Orient.</div></div>
+                <div class="rbtn"><div class="rbtn-icon">📐</div><div class="rbtn-lbl">Size</div></div>
+              </div>
+              <div class="rgroup-title">Page Setup</div>
+            </div>
+            <div class="rgroup">
+              <div class="rgroup-btns">
+                <div class="rbtn"><div class="rbtn-icon">🔲</div><div class="rbtn-lbl">Columns</div></div>
+                <div class="rbtn"><div class="rbtn-icon">⤵</div><div class="rbtn-lbl">Break</div></div>
+              </div>
+              <div class="rgroup-title">Page Setup</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box tip">
+          <span class="box-icon">💡</span>
+          <div class="box-body">
+            <strong>ចុច Double-click ដើម្បីបិទ Ribbon:</strong>
+            ចុចដប់ ២ ដងលើ Tab ណាមួយ ដើម្បី minimize Ribbon ។ ចុចម្ដងទៀត ដើម្បីបង្ហាញ ។
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header">
+          <div class="ex-icon">✏️</div>
+          <h3>លំហាត់ទី ២ – ស្គាល់ Interface</h3>
+        </div>
+        <ol>
+          <li>បើក Word ហើយសង្កេត ផ្ទាំង Tab ទាំងអស់</li>
+          <li>ចុចលើ Tab <strong>Insert</strong> ហើយប្រាប់ ក្រុម (Group) ដែលឃើញ</li>
+          <li>ចុចលើ Tab <strong>Layout</strong> ហើយស្វែងរក Margins</li>
+          <li>ស្វែងរក <strong>Quick Access Toolbar</strong> ហើយបន្ថែម <em>New</em> ចូល</li>
+          <li>ធ្វើ Ribbon ឲ្យ minimize ហើយ restore វាត្រលប់</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ════════════════ CH3 ════════════════ -->
+    <div id="sec-ch3" class="section">
+      <div class="section-header">
+        <div class="section-icon">🔤</div>
+        <div class="section-meta">
+          <small>ជំពូក ៣</small>
+          <h1>ការធ្វើទ្រង់ទ្រាយអក្សរ (Font Formatting)</h1>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn on" onclick="switchTab(this, 'font-basic')">មូលដ្ឋាន</button>
+        <button class="tab-btn" onclick="switchTab(this, 'font-adv')">Advanced</button>
+        <button class="tab-btn" onclick="switchTab(this, 'font-ex')">ឧទាហរណ៍</button>
+      </div>
+
+      <div id="tab-font-basic" class="tab-pane on">
+        <div class="lesson-card">
+          <h2>🔤 Font (ប្រភេទអក្សរ) <span class="badge">ពាក្យគន្លឹះ</span></h2>
+          <p><strong>Font</strong> គឺសំដៅ ប្រភេទ/រូបរាង ក្បាលអក្សរ ។ ក្នុង Word មាន Font ជាច្រើន ដូចជា: Khmer OS, Khmer UI, Arial, Times New Roman, Calibri ។</p>
+          <table class="overview-tbl">
+            <tr><th>ឧបករណ៍</th><th>ចំណុចប្រទាក់</th><th>Shortcut</th></tr>
+            <tr><td>Font (ប្រភេទ)</td><td>Dropdown Font Name</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">F</span></td></tr>
+            <tr><td>Font Size (ទំហំ)</td><td>Dropdown Font Size</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">P</span></td></tr>
+            <tr><td>Bold (ដិត)</td><td>ប៊ូតុង B</td><td><span class="kbd">Ctrl</span>+<span class="kbd">B</span></td></tr>
+            <tr><td>Italic (ទ្រេត)</td><td>ប៊ូតុង I</td><td><span class="kbd">Ctrl</span>+<span class="kbd">I</span></td></tr>
+            <tr><td>Underline (គូស)</td><td>ប៊ូតុង U</td><td><span class="kbd">Ctrl</span>+<span class="kbd">U</span></td></tr>
+            <tr><td>Strikethrough</td><td>ប៊ូតុង S</td><td><span class="kbd">Alt</span>+<span class="kbd">H</span>+<span class="kbd">4</span></td></tr>
+            <tr><td>Font Color (ពណ៌)</td><td>ប៊ូតុង A + ពណ៌</td><td>—</td></tr>
+            <tr><td>Highlight Color</td><td>ប៊ូតុង marker</td><td>—</td></tr>
+          </table>
+          <div class="box tip">
+            <span class="box-icon">💡</span>
+            <div class="box-body">
+              <strong>ជ្រើសរើសអក្សរ + ទ្រង់ទ្រាយ:</strong>
+              ជ្រើស (Select) អក្សរ ដែលចង់ ហើយចុចប៊ូតុង ឬ Shortcut ។ ប្រសិនបើ មិន Select ជាមុន ការ Format នឹង ចាប់ផ្ដើម ពី Cursor ទៅ ។
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <h2>🎨 Font Dialog Box</h2>
+          <p>ចុចស្ដាំ → <strong>Font...</strong> ឬ ចុច <span class="kbd">Ctrl</span>+<span class="kbd">D</span> ដើម្បីបើក Font Dialog Box ។ ក្នុង Dialog Box នេះ មានការ​ option ច្រើន ជាង Ribbon:</p>
+          <ul class="steps">
+            <li><p><strong>Font tab:</strong> ជ្រើស Font, Style, Size, Color, Underline style, Effects</p></li>
+            <li><p><strong>Advanced tab:</strong> Spacing, Scale, Position, Kerning</p></li>
+            <li><p>ចុច <strong>OK</strong> ដើម្បីដាក់ ។</p></li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="tab-font-adv" class="tab-pane">
+        <div class="lesson-card">
+          <h2>⚙️ ការ Format Font Advanced</h2>
+          <table class="overview-tbl">
+            <tr><th>ឧបករណ៍</th><th>ការពន្យល់</th></tr>
+            <tr><td>Superscript</td><td>អក្សរ<sup>ក្នុង</sup>ខាងលើ ដូចជា X² ។ Shortcut: <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">=</span></td></tr>
+            <tr><td>Subscript</td><td>អក្សរ<sub>ខាងក្រោម</sub> ដូចជា H₂O ។ Shortcut: <span class="kbd">Ctrl</span>+<span class="kbd">=</span></td></tr>
+            <tr><td>Change Case</td><td>ប្ដូរ ព័ណ៌ ក្បាល ► UPPERCASE, lowercase, Capitalize...</td></tr>
+            <tr><td>Clear Formatting</td><td>លុបការ Format ទាំងអស់ ។ Shortcut: <span class="kbd">Ctrl</span>+<span class="kbd">Space</span></td></tr>
+            <tr><td>Text Effects</td><td>ការ Shadow, Glow, Reflection, 3-D Rotation</td></tr>
+          </table>
+          <div class="box warn">
+            <span class="box-icon">⚠️</span>
+            <div class="box-body">
+              <strong>ប្រយ័ត្ន!</strong>
+              ការ Format ច្រើន ពេក ធ្វើឲ្យ ឯកសារ ហ្នឹង ពិបាកអាន ។ ប្រើ Bold, Italic, Underline ដោយ ប្រយ័ត្ន ។
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-font-ex" class="tab-pane">
+        <div class="lesson-card">
+          <h2>📄 ឧទាហរណ៍ – ក្បាលលិខិត</h2>
+          <p>ខាងក្រោម ជា ឧទាហរណ៍ ការ Format ក្បាលលិខិតផ្លូវការ:</p>
+          <div class="img-demo">
+            <div class="demo-icon">📄</div>
+            <div style="text-align:center; font-family:'Battambang',serif;">
+              <div style="font-size:18px;font-weight:700;color:#1a6fc4;margin-bottom:4px;">ក្រសួងអប់រំ យុវជន និងកីឡា</div>
+              <div style="font-size:13px;color:#555;margin-bottom:2px;">ផ្លូវ ១៥០ ដូនពេញ ភ្នំពេញ</div>
+              <div style="font-size:13px;color:#555;">ទូរស័ព្ទ: ០២៣ ១២៣ ៤៥៦</div>
+              <hr style="margin:10px 0;border-color:#ddd">
+              <div style="font-size:15px;font-weight:700;text-decoration:underline;margin-bottom:6px;">ប្រកាស</div>
+              <div style="font-size:13px;text-align:left;color:#333;line-height:2">
+                &nbsp;&nbsp;&nbsp;&nbsp;យោងតាម លិខិតលេខ... ចុះ ថ្ងៃទី... ។ ក្រសួង
+                <span style="font-weight:700">អប់រំ</span> <span style="font-style:italic">យុវជន</span> 
+                <span style="text-decoration:underline">និងកីឡា</span> សូមជូន...
+              </div>
+            </div>
+          </div>
+          <div class="box info">
+            <span class="box-icon">📋</span>
+            <div class="box-body">
+              <strong>ការ Format ដែលប្រើ:</strong>
+              ចំណងជើង: Font Size 18, Bold, Color Blue ។ អ្នកនិពន្ធ: Font Size 15, Bold, Underline ។ ខ្លួន: Font Size 13, Line Spacing 2 ។
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header">
+          <div class="ex-icon">✏️</div>
+          <h3>លំហាត់ទី ៣ – ការ Format Font</h3>
+        </div>
+        <ol>
+          <li>វាយ "ព្រះរាជាណាចក្រកម្ពុជា" ហើយធ្វើ <strong>Bold, Underline</strong> ។</li>
+          <li>ប្ដូរ Font Size ទៅ <strong>20pt</strong> ។</li>
+          <li>ប្ដូរ Font Color ទៅ <strong>ពណ៌ខៀវ (Blue)</strong> ។</li>
+          <li>ជ្រើស "ជាតិ" ហើយ Highlight ពណ៌លឿង ។</li>
+          <li>វាយ H2O ហើយធ្វើ ២ ជា <strong>Subscript</strong> ។</li>
+        </ol>
+        <button class="answer-btn" onclick="toggleAnswer(this)">👁 មើលចម្លើយ</button>
+        <div class="answer-content">
+          <ol>
+            <li>ជ្រើស "ព្រះរាជាណាចក្រកម្ពុជា" → ចុច <span class="kbd">Ctrl</span>+<span class="kbd">B</span> → ចុច <span class="kbd">Ctrl</span>+<span class="kbd">U</span></li>
+            <li>ជ្រើស → ចុចក្នុង Font Size Box → វាយ 20 → Enter</li>
+            <li>ជ្រើស → ចុច Arrow នៅជាប់ Font Color → ជ្រើស Blue</li>
+            <li>ជ្រើស "ជាតិ" → ចុច Arrow នៅជាប់ Highlight → ជ្រើស Yellow</li>
+            <li>ជ្រើស ២ → ចុច <span class="kbd">Ctrl</span>+<span class="kbd">=</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════ CH4 ════════════════ -->
+    <div id="sec-ch4" class="section">
+      <div class="section-header">
+        <div class="section-icon">📐</div>
+        <div class="section-meta">
+          <small>ជំពូក ៤</small>
+          <h1>ការធ្វើទ្រង់ទ្រាយកថាខណ្ឌ</h1>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>📐 Paragraph Alignment (ការតម្រឹម)</h2>
+        <p>ការ Alignment ជា ការកំណត់ ទីតាំង អក្សរ ក្នុង ។</p>
+        <table class="overview-tbl">
+          <tr><th>ប្រភេទ</th><th>Shortcut</th><th>ការពន្យល់</th></tr>
+          <tr><td>🔹 Left (ឆ្វេង)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">L</span></td><td>ដាក់ ខ្លួន ត្រង់ ស្រុង ឆ្វេង (ធម្មតា)</td></tr>
+          <tr><td>🔹 Center (កណ្ដាល)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">E</span></td><td>ដាក់ ខ្លួន ក្នុង ។ (ចំណងជើង)</td></tr>
+          <tr><td>🔹 Right (ស្ដាំ)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">R</span></td><td>ដាក់ ខ្លួន ស្រុង ស្ដាំ (Date, ចំណាំ)</td></tr>
+          <tr><td>🔹 Justify (ទូទៅ)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">J</span></td><td>ដាក់ ខ្លួន ចម្ងាយ ស្មើ ទាំង ២ ស្រុង (ផ្លូវការ)</td></tr>
+        </table>
+      </div>
+
+      <div class="lesson-card">
+        <h2>📏 Line Spacing (ចន្លោះបន្ទាត់)</h2>
+        <ul class="steps">
+          <li><p>ចុចក្នុង Paragraph ឬ ជ្រើស ។</p></li>
+          <li><p>ចូល <strong>Home → Paragraph → Line Spacing</strong> ។</p></li>
+          <li><p>ជ្រើស ១.០ / ១.១៥ / ១.៥ / ២.០ ឬ "Line Spacing Options" ដើម្បី Custom ។</p></li>
+        </ul>
+        <div class="box info">
+          <span class="box-icon">📌</span>
+          <div class="box-body">
+            <strong>ការណែនាំ:</strong>
+            ឯកសារ ផ្លូវការ ខ្មែរ ច្រើន ប្រើ <strong>Line Spacing 1.5</strong> ។ ឯកសារ ផ្ទាល់ ខ្លួន ប្រើ ១.០ ។
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>📝 Bullet & Numbering</h2>
+        <div class="tab-bar">
+          <button class="tab-btn on" onclick="switchTab(this, 'bl-bullet')">Bullet</button>
+          <button class="tab-btn" onclick="switchTab(this, 'bl-num')">Numbering</button>
+          <button class="tab-btn" onclick="switchTab(this, 'bl-indent')">Indent</button>
+        </div>
+        <div id="tab-bl-bullet" class="tab-pane on">
+          <p><strong>Bullet List</strong> ប្រើ ចំណុចមុន ។ ចូលទៅ <strong>Home → Paragraph → Bullets</strong> ។</p>
+          <div class="img-demo">
+            <div style="text-align:left;font-family:'Battambang';font-size:14px;">
+              <div style="margin-bottom:6px;">ឧបករណ៍ Computer :</div>
+              <div>• Monitor (អេក្រង់)</div>
+              <div>• Keyboard (ក្ដារចុច)</div>
+              <div>• Mouse (កណ្ដូប)</div>
+              <div>• Printer (ម៉ាស៊ីនបោះពុម្ព)</div>
+            </div>
+          </div>
+          <p>ក្នុងការ Bullet Custom: ចុច Arrow ≡ → Define New Bullet → Symbol / Picture ។</p>
+        </div>
+        <div id="tab-bl-num" class="tab-pane">
+          <p><strong>Numbering List</strong> ប្រើ លំដាប់លេខ ។ ចូលទៅ <strong>Home → Paragraph → Numbering</strong> ។</p>
+          <div class="img-demo">
+            <div style="text-align:left;font-family:'Battambang';font-size:14px;">
+              <div style="margin-bottom:6px;">ដំណើរការ Install Word:</div>
+              <div>1. ទាញ Word Installer</div>
+              <div>2. Double-click ដើម្បី Run</div>
+              <div>3. ចុច Accept License</div>
+              <div>4. ជ្រើស Install</div>
+              <div>5. រង់ចាំ ហើយ Finish</div>
+            </div>
+          </div>
+        </div>
+        <div id="tab-bl-indent" class="tab-pane">
+          <p><strong>Indent</strong> គឺ ការ "ជ្រុំ" ខ្លួន ចូល ខាងស្ដាំ ។ ប្រើ <span class="kbd">Tab</span> ។</p>
+          <table class="overview-tbl">
+            <tr><th>ប្រភេទ</th><th>ការពន្យល់</th></tr>
+            <tr><td>First Line Indent</td><td>ចូល ជ្រុំ ដំបូង ប្រយោគ</td></tr>
+            <tr><td>Hanging Indent</td><td>ចូល ជ្រុំ ខ្លួន ២ ទៅ បន្ទាត់</td></tr>
+            <tr><td>Left / Right Indent</td><td>ចូល ជ្រុំ ជ្រីង ខ្លួន ទាំងមូល</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header">
+          <div class="ex-icon">✏️</div>
+          <h3>លំហាត់ទី ៤ – ការ Format Paragraph</h3>
+        </div>
+        <ol>
+          <li>វាយ ១ ។ ក្ដារ 2. ចំណុចប្រទាក់ 3. ឯកសារ — ធ្វើ Numbering List ។</li>
+          <li>ជ្រើស Paragraph ណាមួយ ហើយប្ដូរ Line Spacing ទៅ 1.5 ។</li>
+          <li>ធ្វើ ១ Paragraph Justify ។</li>
+          <li>ចូល Format → Paragraph → Set Before & After Spacing 6pt ។</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ════════════════ CH5 ════════════════ -->
+    <div id="sec-ch5" class="section">
+      <div class="section-header">
+        <div class="section-icon">📊</div>
+        <div class="section-meta">
+          <small>ជំពូក ៥</small>
+          <h1>តារាង (Table)</h1>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>📊 ការបង្កើតតារាង <span class="badge">ការប្រើប្រាស់ដ៏ច្រើន</span></h2>
+        <p>Table ប្រើ ក្នុង ការ រៀបចំ ព័ត៌មាន ជា ជួរ (Row) និង ជួរឈរ (Column) ។</p>
+        <ul class="steps">
+          <li><p>ចូល Tab <strong>Insert</strong> ។</p></li>
+          <li><p>ចុច <strong>Table</strong> → ជ្រើស Grid ដែលចង់ (ជួរ × ជួរឈរ) ។</p></li>
+          <li><p>ឬចុច "Insert Table..." → ដាក់ ចំនួនជួរ Column, ចំនួន Row ។</p></li>
+          <li><p>ចុច <strong>OK</strong> ។</p></li>
+        </ul>
+        <div class="box tip">
+          <span class="box-icon">💡</span>
+          <div class="box-body">
+            <strong>ចុច Tab ដើម្បីចូល Cell បន្ទាប់:</strong>
+            ចុច <span class="kbd">Tab</span> ដើម្បី ផ្លាស់ Cell ខាងស្ដាំ ។ ចុច <span class="kbd">Shift</span>+<span class="kbd">Tab</span> ចុះ Cell ខាងឆ្វេង ។
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🔧 ការកែ Table</h2>
+        <div class="img-demo">
+          <table style="width:100%;border-collapse:collapse;font-family:'Battambang';font-size:13px;">
+            <thead>
+              <tr style="background:#1a6fc4;color:white;">
+                <th style="padding:8px 12px;border:1px solid #1557a0;">ឈ្មោះ</th>
+                <th style="padding:8px 12px;border:1px solid #1557a0;">ភេទ</th>
+                <th style="padding:8px 12px;border:1px solid #1557a0;">អាយុ</th>
+                <th style="padding:8px 12px;border:1px solid #1557a0;">ស្ថានភាព</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#f5f9ff;">
+                <td style="padding:7px 12px;border:1px solid #c8dff5;">ពៅ សាមុត</td>
+                <td style="padding:7px 12px;border:1px solid #c8dff5;">ប្រុស</td>
+                <td style="padding:7px 12px;border:1px solid #c8dff5;">៣០ ឆ្នាំ</td>
+                <td style="padding:7px 12px;border:1px solid #c8dff5;color:green;">✔ Active</td>
+              </tr>
+              <tr>
+                <td style="padding:7px 12px;border:1px solid #c8dff5;">ស្រី ផា</td>
+                <td style="padding:7px 12px;border:1px solid #c8dff5;">ស្រី</td>
+                <td style="padding:7px 12px;border:1px solid #c8dff5;">២៥ ឆ្នាំ</td>
+                <td style="padding:7px 12px;border:1px solid #c8dff5;color:green;">✔ Active</td>
+              </tr>
+              <tr style="background:#f5f9ff;">
+                <td style="padding:7px 12px;border:1px solid #c8dff5;">ចាន់ ភក្ដី</td>
+                <td style="padding:7px 12px;border:1px solid #c8dff5;">ប្រុស</td>
+                <td style="padding:7px 12px;border:1px solid #c8dff5;">២២ ឆ្នាំ</td>
+                <td style="padding:7px 12px;border:1px solid #c8dff5;color:orange;">◎ Pending</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <table class="overview-tbl" style="margin-top:16px;">
+          <tr><th>ការ​ប្រើ</th><th>វិធី</th></tr>
+          <tr><td>បន្ថែម Row (ខ្នាត)</td><td>ចុច Tab ក្នុង Cell ចុងក្រោយ ឬ Right-click → Insert Row</td></tr>
+          <tr><td>លុប Row/Column</td><td>ជ្រើស → Right-click → Delete Rows/Columns</td></tr>
+          <tr><td>Merge Cells</td><td>ជ្រើស Cells → Table Layout → Merge Cells</td></tr>
+          <tr><td>Split Cells</td><td>ជ្រើស Cell → Table Layout → Split Cells</td></tr>
+          <tr><td>Table Style</td><td>ចុចក្នុង Table → Table Design → ជ្រើស Style</td></tr>
+          <tr><td>ប្ដូរ Column Width</td><td>អូស ព្រំដែន ជួរ ឬ Table Layout → Width</td></tr>
+        </table>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header">
+          <div class="ex-icon">✏️</div>
+          <h3>លំហាត់ទី ៥ – ការបង្កើតតារាង</h3>
+        </div>
+        <ol>
+          <li>បង្កើត Table 5 Column × 6 Row ។</li>
+          <li>ដាក់ ចំណងជើង: <strong>លរ., ឈ្មោះ, ភេទ, ថ្ងៃខែឆ្នាំ, ពិន្ទុ</strong> ។</li>
+          <li>បញ្ចូល ៥ ជួរ ព័ត៌មានក្លែងក្លាយ ។</li>
+          <li>ធ្វើ Header Row Bold, Background Color ពណ៌ខៀវ, Text Color ពណ៌សស ។</li>
+          <li>ធ្វើ Table Style ណាមួយ ពី Table Design ។</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ════════════════ CH6 ════════════════ -->
+    <div id="sec-ch6" class="section">
+      <div class="section-header">
+        <div class="section-icon">🖼️</div>
+        <div class="section-meta">
+          <small>ជំពូក ៦</small>
+          <h1>រូបភាព, Shape & SmartArt</h1>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🖼️ ការ Insert រូបភាព</h2>
+        <ul class="steps">
+          <li><p>ចូល Tab <strong>Insert</strong> → ក្រុម <strong>Illustrations</strong> ។</p></li>
+          <li><p>ចុច <strong>Pictures</strong> → <em>This Device</em> សម្រាប់រូបភាព ពី Computer ។</p></li>
+          <li><p>ជ្រើស រូបភាព ហើយ ចុច <strong>Insert</strong> ។</p></li>
+          <li><p>ចុចរូបភាព ដើម្បី Format ▸ ប្ដូរ Text Wrapping, ទំហំ, Position ។</p></li>
+        </ul>
+        <div class="box tip">
+          <span class="box-icon">💡</span>
+          <div class="box-body">
+            <strong>Text Wrapping:</strong>
+            ចុចរូបភាព → <strong>Picture Format → Wrap Text</strong> → ជ្រើស: In Line with Text, Square, Tight, Through, Behind Text, In Front of Text ។
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🔷 Shapes (រូបតំណាង)</h2>
+        <p>Shapes ប្រើ ដើម្បី គូរ រូបភាព ទ្រង់ទ្រាយ ដូចជា ចតុកោណ, ត្រីកោណ, ស្នៀ, ព្រួញ ។</p>
+        <ul class="steps">
+          <li><p>ចូល Insert → Shapes → ជ្រើស Shape ។</p></li>
+          <li><p>អូស ក្នុង ឯកសារ ដើម្បី គូរ ។</p></li>
+          <li><p>ចុចស្ដាំ Shape → <strong>Add Text</strong> ដើម្បី សរសេរ ។</p></li>
+          <li><p>ប្រើ Shape Format Tab ដើម្បី ប្ដូរ ពណ៌, Border, Effects ។</p></li>
+        </ul>
+        <div class="img-demo">
+          <svg width="400" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="100" height="60" rx="6" fill="#1a6fc4" opacity=".85"/>
+            <text x="60" y="44" fill="white" text-anchor="middle" font-size="11" font-family="Battambang">ចុចស្ដាំ</text>
+            <text x="60" y="58" fill="white" text-anchor="middle" font-size="11" font-family="Battambang">Add Text</text>
+
+            <polygon points="155,10 230,10 230,70 155,70" fill="#00838f" opacity=".8"/>
+            <text x="192" y="44" fill="white" text-anchor="middle" font-size="11" font-family="Battambang">ត្រីកោណ</text>
+
+            <ellipse cx="300" cy="40" rx="70" ry="30" fill="#f5a623" opacity=".85"/>
+            <text x="300" y="44" fill="white" text-anchor="middle" font-size="11" font-family="Battambang">ស្នៀ Ellipse</text>
+
+            <rect x="10" y="85" width="380" height="24" rx="12" fill="#e3f2fd" stroke="#90caf9" stroke-width="1"/>
+            <text x="200" y="101" fill="#1a6fc4" text-anchor="middle" font-size="10" font-family="Arial">ឧទាហរណ៍ Shapes ក្នុង Microsoft Word</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🎨 WordArt</h2>
+        <p><strong>WordArt</strong> ប្រើ ដើម្បី ធ្វើ ចំណងជើង អក្សររ ស្អាតៗ ។</p>
+        <ul class="steps">
+          <li><p>ចូល Insert → Text → <strong>WordArt</strong> → ជ្រើស Style ។</p></li>
+          <li><p>វាយ អក្សរ ។</p></li>
+          <li><p>ប្រើ Shape Format → <em>Text Fill, Text Outline, Text Effects</em> ។</p></li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🧩 SmartArt</h2>
+        <p><strong>SmartArt</strong> ប្រើ ដើម្បី ធ្វើ ដ្យាក្រាម (Diagram) ស្អាត ដូចជា ដំណើរការ, ហ្វ្លូឆាត, ស្ថាបត្យកម្ម ។</p>
+        <ul class="steps">
+          <li><p>ចូល Insert → Illustrations → <strong>SmartArt</strong> ។</p></li>
+          <li><p>ជ្រើស Category: List, Process, Cycle, Hierarchy, Relationship ។</p></li>
+          <li><p>វាយ អក្សរ ក្នុង Text Pane ។</p></li>
+          <li><p>ប្ដូរ Colors, Styles ពី SmartArt Design Tab ។</p></li>
+        </ul>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header">
+          <div class="ex-icon">✏️</div>
+          <h3>លំហាត់ទី ៦ – រូបភាព & Shape</h3>
+        </div>
+        <ol>
+          <li>Insert រូបភាព ១ ពី Computer → ប្ដូរ Text Wrapping ទៅ "Square" ។</li>
+          <li>គូរ Shape ចតុកោណ ១ → Add Text "Word" → ប្ដូរ Fill Color ពណ៌ខៀវ ។</li>
+          <li>Insert WordArt → វាយ "ព្រះរាជាណាចក្រកម្ពុជា" → ប្ដូរ Style ។</li>
+          <li>Insert SmartArt → ជ្រើស Process → បញ្ចូល ៤ ជំហានការ Install Word ។</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ════════════════ CH7 ════════════════ -->
+    <div id="sec-ch7" class="section">
+      <div class="section-header">
+        <div class="section-icon">⌨️</div>
+        <div class="section-meta">
+          <small>ជំពូក ៧</small>
+          <h1>Keyboard Shortcut Keys</h1>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h2>⌨️ Shortcuts ទូទៅ (General)</h2>
+        <div class="box shortcut">
+          <span class="box-icon">⌨️</span>
+          <div class="box-body">
+            <strong>ហេតុអ្វី ត្រូវ ចាំ Shortcut?</strong>
+            Shortcut ជួយ ឲ្យ ការ ធ្វើការ ជាមួយ Word លឿន ជាង ២ ដង ។ ការ ស្ទាត់ ប្រើ Shortcut ទ្រ ដៅ ជំនាញ ។
+          </div>
+        </div>
+        <table class="shortcut-table">
+          <tr><th>ការ ប្រើ</th><th>Shortcut</th></tr>
+          <tr><td>ឯកសារ ថ្មី (New)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">N</span></td></tr>
+          <tr><td>បើក (Open)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">O</span></td></tr>
+          <tr><td>រក្សាទុក (Save)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">S</span></td></tr>
+          <tr><td>Save As</td><td><span class="kbd">F12</span></td></tr>
+          <tr><td>បោះពុម្ព (Print)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">P</span></td></tr>
+          <tr><td>បិទ ឯកសារ (Close)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">W</span></td></tr>
+          <tr><td>ចេញ Word (Exit)</td><td><span class="kbd">Alt</span>+<span class="kbd">F4</span></td></tr>
+          <tr><td>Undo (ដក)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Z</span></td></tr>
+          <tr><td>Redo (ត្រ.)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Y</span></td></tr>
+          <tr><td>ជ្រើស ទាំងអស់ (Select All)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">A</span></td></tr>
+        </table>
+      </div>
+
+      <div class="lesson-card">
+        <h2>🔤 Shortcuts – Font & Format</h2>
+        <table class="shortcut-table">
+          <tr><th>ការ ប្រើ</th><th>Shortcut</th></tr>
+          <tr><td>Bold (ដិត)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">B</span></td></tr>
+          <tr><td>Italic (ទ្រេត)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">I</span></td></tr>
+          <tr><td>Underline (គូស)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">U</span></td></tr>
+          <tr><td>Strikethrough</td><td><span class="kbd">Alt</span>+<span class="kbd">H</span>, <span class="kbd">4</span></td></tr>
+          <tr><td>Superscript (ខ្ពស់)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">=</span></td></tr>
+          <tr><td>Subscript (ទាប)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">=</span></td></tr>
+          <tr><td>ពង្រីក Font Size</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">></span></td></tr>
+          <tr><td>បង្រួម Font Size</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd"><</span></td></tr>
+          <tr><td>Clear Formatting</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Space</span></td></tr>
+          <tr><td>Copy Formatting</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">C</span></td></tr>
+          <tr><td>Paste Formatting</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">V</span></td></tr>
+        </table>
+      </div>
+
+      <div class="lesson-card">
+        <h2>📋 Shortcuts – ចម្លង, ជ្រើស, ស្វែងរក</h2>
+        <table class="shortcut-table">
+          <tr><th>ការ ប្រើ</th><th>Shortcut</th></tr>
+          <tr><td>Copy (ចម្លង)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">C</span></td></tr>
+          <tr><td>Cut (ច្រឹប)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">X</span></td></tr>
+          <tr><td>Paste (ភ្ជាប់)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">V</span></td></tr>
+          <tr><td>Find (ស្វែងរក)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">F</span></td></tr>
+          <tr><td>Replace (ជំនួស)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">H</span></td></tr>
+          <tr><td>Go To (ចូលទំព័រ)</td><td><span class="kbd">Ctrl</span>+<span class="kbd">G</span></td></tr>
+          <tr><td>ជ្រើស Word</td><td>Double-click</td></tr>
+          <tr><td>ជ្រើស Paragraph</td><td>Triple-click</td></tr>
+          <tr><td>ជ្រើស Line</td><td><span class="kbd">Shift</span>+<span class="kbd">End</span></td></tr>
+          <tr><td>ជ្រើស ទាំងអស់</td><td><span class="kbd">Ctrl</span>+<span class="kbd">A</span></td></tr>
+        </table>
+      </div>
+
+      <div class="lesson-card">
+        <h2>📐 Shortcuts – Paragraph</h2>
+        <table class="shortcut-table">
+          <tr><th>ការ ប្រើ</th><th>Shortcut</th></tr>
+          <tr><td>Align Left</td><td><span class="kbd">Ctrl</span>+<span class="kbd">L</span></td></tr>
+          <tr><td>Align Center</td><td><span class="kbd">Ctrl</span>+<span class="kbd">E</span></td></tr>
+          <tr><td>Align Right</td><td><span class="kbd">Ctrl</span>+<span class="kbd">R</span></td></tr>
+          <tr><td>Justify</td><td><span class="kbd">Ctrl</span>+<span class="kbd">J</span></td></tr>
+          <tr><td>Single Spacing</td><td><span class="kbd">Ctrl</span>+<span class="kbd">1</span></td></tr>
+          <tr><td>1.5 Spacing</td><td><span class="kbd">Ctrl</span>+<span class="kbd">5</span></td></tr>
+          <tr><td>Double Spacing</td><td><span class="kbd">Ctrl</span>+<span class="kbd">2</span></td></tr>
+          <tr><td>Indent</td><td><span class="kbd">Tab</span></td></tr>
+          <tr><td>Outdent</td><td><span class="kbd">Shift</span>+<span class="kbd">Tab</span></td></tr>
+          <tr><td>Page Break</td><td><span class="kbd">Ctrl</span>+<span class="kbd">Enter</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ════════════════ CH8 – QUIZ ════════════════ -->
+    <div id="sec-ch8" class="section">
+      <div class="section-header">
+        <div class="section-icon">📝</div>
+        <div class="section-meta">
+          <small>ជំពូក ៨</small>
+          <h1>លំហាត់ & Quiz</h1>
+        </div>
+      </div>
+
+      <!-- EXERCISE BANK -->
+      <div class="lesson-card">
+        <h2>✏️ លំហាត់ ១ – ធ្វើ CV/Resume</h2>
+        <p>ប្រើ Microsoft Word ដើម្បីបង្កើត CV ផ្ទាល់ ខ្លួន ។</p>
+        <ol style="padding-left:20px;font-size:14.5px;color:var(--text-mid);">
+          <li style="margin-bottom:8px;">បង្កើតឯកសារ Word ថ្មី ។</li>
+          <li style="margin-bottom:8px;">ដាក់ ចំណងជើង: ឈ្មោះ អ្នក ជាអក្សរ Bold, Size 20, Center ។</li>
+          <li style="margin-bottom:8px;">បន្ថែម: អ្នកជំនាញ, ការសិក្សា, បទពិសោធ, ជំនាញ ។</li>
+          <li style="margin-bottom:8px;">ប្រើ Line ប្រក្រតី (Border) បំបែក Section ។</li>
+          <li style="margin-bottom:8px;">Insert រូបភាព ប្រហែល Passport ។</li>
+          <li style="margin-bottom:8px;">រក្សាទុក ជា PDF ។</li>
+        </ol>
+      </div>
+
+      <div class="lesson-card">
+        <h2>✏️ លំហាត់ ២ – ធ្វើ របាយការណ៍</h2>
+        <ol style="padding-left:20px;font-size:14.5px;color:var(--text-mid);">
+          <li style="margin-bottom:8px;">បង្កើត ឯកសារ ១ ទំព័រ ។</li>
+          <li style="margin-bottom:8px;">ដាក់ Header: Logo (Shape) + ឈ្មោះ ស្ថាប័ន ។</li>
+          <li style="margin-bottom:8px;">ដាក់ Footer: Page Number (Insert → Page Number) ។</li>
+          <li style="margin-bottom:8px;">បញ្ចូល Table 4 Column × 5 Row ។</li>
+          <li style="margin-bottom:8px;">ធ្វើ ចំណងជើង Table: Bold, Center, Fill Color ។</li>
+          <li style="margin-bottom:8px;">ប្ដូរ Margin: Top=2.5cm, Bottom=2.5cm, Left=3cm, Right=2cm ។</li>
+        </ol>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="quiz-box">
+        <h3>🎯 Quiz – សាកល្បងចំណេះដឹង</h3>
+
+        <div class="quiz-q">
+          <div class="q-text">១. តើ Shortcut ណាដែលប្រើ Save ក្នុង Word?</div>
+          <div class="opts">
+            <label><input type="radio" name="q1" value="a"> Ctrl + A</label>
+            <label><input type="radio" name="q1" value="b"> Ctrl + S</label>
+            <label><input type="radio" name="q1" value="c"> Ctrl + P</label>
+            <label><input type="radio" name="q1" value="d"> F12</label>
+          </div>
+        </div>
+
+        <div class="quiz-q">
+          <div class="q-text">២. តើ ការ Justify Alignment ប្ដូរ ដោយ Shortcut ណា?</div>
+          <div class="opts">
+            <label><input type="radio" name="q2" value="a"> Ctrl + L</label>
+            <label><input type="radio" name="q2" value="b"> Ctrl + E</label>
+            <label><input type="radio" name="q2" value="c"> Ctrl + J</label>
+            <label><input type="radio" name="q2" value="d"> Ctrl + R</label>
+          </div>
+        </div>
+
+        <div class="quiz-q">
+          <div class="q-text">៣. តើ ការ Merge Cells ក្នុង Table ដំណើរការ ដូចម្ដេច?</div>
+          <div class="opts">
+            <label><input type="radio" name="q3" value="a"> Insert → Merge</label>
+            <label><input type="radio" name="q3" value="b"> ជ្រើស Cells → Table Layout → Merge Cells</label>
+            <label><input type="radio" name="q3" value="c"> Right-click → Split</label>
+            <label><input type="radio" name="q3" value="d"> Home → Merge Cells</label>
+          </div>
+        </div>
+
+        <div class="quiz-q">
+          <div class="q-text">៤. ការ Insert SmartArt ត្រូវ ចូល Tab ណា?</div>
+          <div class="opts">
+            <label><input type="radio" name="q4" value="a"> Home</label>
+            <label><input type="radio" name="q4" value="b"> Design</label>
+            <label><input type="radio" name="q4" value="c"> Insert</label>
+            <label><input type="radio" name="q4" value="d"> References</label>
+          </div>
+        </div>
+
+        <div class="quiz-q">
+          <div class="q-text">៥. Shortcut ណា ធ្វើ Subscript ក្នុង Word?</div>
+          <div class="opts">
+            <label><input type="radio" name="q5" value="a"> Ctrl + Shift + =</label>
+            <label><input type="radio" name="q5" value="b"> Ctrl + =</label>
+            <label><input type="radio" name="q5" value="c"> Ctrl + –</label>
+            <label><input type="radio" name="q5" value="d"> Alt + =</label>
+          </div>
+        </div>
+
+        <button class="quiz-submit" onclick="checkQuiz()">✅ ពិនិត្យចម្លើយ</button>
+        <div class="quiz-result" id="quiz-result"></div>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-logo">📘 E-Book Microsoft Word ភាសាខ្មែរ</div>
+    <div class="footer-divider"></div>
+    <div style="color:rgba(255,255,255,.55);font-size:13px;margin-bottom:4px;">បង្រៀនដោយ</div>
+    <div class="footer-teacher">🎓 សាស្ត្រាចារ្យ ពៅ សាមុត</div>
+    <div class="footer-role">អ្នកបច្ចេកទេស IT · គ្រូបង្រៀន Coding &amp; Database</div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">© ២០២៤ · រក្សាសិទ្ធិ · E-Book ចំនួន ៨ ជំពូក · ២០+ ឧទាហរណ៍ · ១៥ លំហាត់</div>
+  </footer>
+</div><!-- /main -->
+
+<script>
+// ─── NAV ───
+const sections = {
+  'home': 0, 'ch1': 1, 'ch2': 2, 'ch3': 3,
+  'ch4': 4, 'ch5': 5, 'ch6': 6, 'ch7': 7, 'ch8': 8
+};
+const total = Object.keys(sections).length;
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) {
+      n.classList.add('active');
+    }
+  });
+  const pct = Math.round((sections[id] / (total - 1)) * 100) || 10;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = pct + '%';
+  document.getElementById('content-area').scrollIntoView({ behavior: 'smooth' });
+  // close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+// ─── SIDEBAR MOBILE ───
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ─── ANSWER TOGGLE ───
+function toggleAnswer(btn) {
+  const ans = btn.nextElementSibling;
+  ans.classList.toggle('show');
+  btn.textContent = ans.classList.contains('show') ? '🙈 លាក់ចម្លើយ' : '👁 មើលចម្លើយ';
+}
+
+// ─── SECTION TABS ───
+function switchTab(btn, id) {
+  const bar = btn.closest('.tab-bar');
+  bar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const panes = bar.nextElementSibling;
+  // find all sibling panes
+  let el = bar.nextElementSibling;
+  while (el && el.classList.contains('tab-pane')) {
+    el.classList.remove('on');
+    el = el.nextElementSibling;
+  }
+  const target = document.getElementById('tab-' + id);
+  if (target) target.classList.add('on');
+}
+
+// ─── RIBBON TABS ───
+function switchRTab(btn, id) {
+  btn.closest('.ribbon-demo-tabs').querySelectorAll('.rtab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  ['home','insert','layout'].forEach(k => {
+    const el = document.getElementById('rtab-'+k);
+    if (el) el.style.display = k === id ? 'flex' : 'none';
+  });
+}
+
+// ─── QUIZ ───
+const answers = { q1:'b', q2:'c', q3:'b', q4:'c', q5:'b' };
+
+function checkQuiz() {
+  let score = 0;
+  for (const [q, correct] of Object.entries(answers)) {
+    const sel = document.querySelector(`input[name=${q}]:checked`);
+    document.querySelectorAll(`input[name=${q}]`).forEach(r => {
+      const lbl = r.parentElement;
+      lbl.classList.remove('correct','wrong');
+    });
+    if (sel) {
+      if (sel.value === correct) {
+        sel.parentElement.classList.add('correct');
+        score++;
+      } else {
+        sel.parentElement.classList.add('wrong');
+        document.querySelector(`input[name=${q}][value=${correct}]`).parentElement.classList.add('correct');
+      }
+    } else {
+      document.querySelector(`input[name=${q}][value=${correct}]`).parentElement.classList.add('correct');
+    }
+  }
+  const res = document.getElementById('quiz-result');
+  res.classList.add('show');
+  if (score >= 4) {
+    res.className = 'quiz-result show pass';
+    res.innerHTML = `🎉 <strong>អ្នក បានពិន្ទុ ${score}/5</strong> — ល្អណាស់! អ្នកបានស្ទាត់ជំនាញ Word ។`;
+  } else {
+    res.className = 'quiz-result show fail';
+    res.innerHTML = `📖 <strong>អ្នក បានពិន្ទុ ${score}/5</strong> — ត្រូវ ត្រឡប់ ទៅ រំលឹក មេរៀន ម្ដងទៀត ។`;
+  }
+}
+</script>
+</body>
+</html>
